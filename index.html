@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseSales Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="loader" id="loader" aria-label="Loading dashboard">
+    <div class="loader-orbit">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <p>Preparing live sales signals</p>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">P</div>
+        <div>
+          <strong>PulseSales</strong>
+          <span>Revenue cockpit</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <a href="#" class="nav-link active" title="Dashboard">
+          <span class="nav-icon">⌂</span>
+          <span class="nav-text">Dashboard</span>
+        </a>
+        <a href="#" class="nav-link" title="Orders">
+          <span class="nav-icon">□</span>
+          <span class="nav-text">Orders</span>
+        </a>
+        <a href="#" class="nav-link" title="Customers">
+          <span class="nav-icon">◇</span>
+          <span class="nav-text">Customers</span>
+        </a>
+        <a href="#" class="nav-link" title="Reports">
+          <span class="nav-icon">◌</span>
+          <span class="nav-text">Reports</span>
+        </a>
+        <a href="#" class="nav-link" title="Settings">
+          <span class="nav-icon">⚙</span>
+          <span class="nav-text">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-card">
+        <span>Forecast</span>
+        <strong>+18.4%</strong>
+        <p>Projected sales lift this quarter.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="search-wrap">
+          <span>⌕</span>
+          <input type="search" id="globalSearch" placeholder="Search orders, customers, reports...">
+        </div>
+
+        <div class="topbar-actions">
+          <label class="theme-switch" aria-label="Toggle dark mode">
+            <input type="checkbox" id="themeToggle">
+            <span class="switch-track">
+              <span class="switch-thumb"></span>
+            </span>
+          </label>
+
+          <div class="notification-wrap">
+            <button class="icon-button notification-btn" id="notificationBtn" aria-label="Notifications">
+              🔔
+              <span class="notification-dot"></span>
+            </button>
+            <div class="notification-menu" id="notificationMenu">
+              <h3>Notifications</h3>
+              <button>
+                <strong>North region closed $42k</strong>
+                <span>2 minutes ago</span>
+              </button>
+              <button>
+                <strong>12 pending orders need review</strong>
+                <span>18 minutes ago</span>
+              </button>
+              <button>
+                <strong>New customer segment imported</strong>
+                <span>1 hour ago</span>
+              </button>
+            </div>
+          </div>
+
+          <button class="profile-button" aria-label="User profile">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=96&q=80" alt="User profile">
+            <span>Ayesha</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero-panel">
+        <div>
+          <p class="eyebrow">Live sales dashboard</p>
+          <h1>Track growth, revenue, and orders in one sharp view.</h1>
+        </div>
+        <div class="hero-metric">
+          <span>Conversion Pulse</span>
+          <strong id="conversionPulse">7.8%</strong>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="Sales summary">
+        <article class="summary-card">
+          <div class="card-icon sales">↗</div>
+          <span>Total Sales</span>
+          <strong class="counter" data-target="128430">$0</strong>
+          <p class="trend up">▲ 12.8% vs last month</p>
+        </article>
+        <article class="summary-card">
+          <div class="card-icon revenue">◆</div>
+          <span>Revenue</span>
+          <strong class="counter" data-target="84290">$0</strong>
+          <p class="trend up">▲ 9.4% pipeline lift</p>
+        </article>
+        <article class="summary-card">
+          <div class="card-icon orders">▣</div>
+          <span>Orders</span>
+          <strong class="counter plain" data-target="1458">0</strong>
+          <p class="trend down">▼ 2.1% fulfillment delay</p>
+        </article>
+        <article class="summary-card">
+          <div class="card-icon customers">◉</div>
+          <span>Customers</span>
+          <strong class="counter plain" data-target="924">0</strong>
+          <p class="trend up">▲ 6.7% new accounts</p>
+        </article>
+      </section>
+
+      <section class="chart-grid" aria-label="Sales charts">
+        <article class="chart-panel wide">
+          <div class="panel-heading">
+            <div>
+              <span>Sales Over Time</span>
+              <strong>Weekly performance</strong>
+            </div>
+          </div>
+          <canvas id="salesLineChart"></canvas>
+        </article>
+
+        <article class="chart-panel">
+          <div class="panel-heading">
+            <div>
+              <span>Monthly Revenue</span>
+              <strong>Revenue by month</strong>
+            </div>
+          </div>
+          <canvas id="revenueBarChart"></canvas>
+        </article>
+
+        <article class="chart-panel">
+          <div class="panel-heading">
+            <div>
+              <span>Product Mix</span>
+              <strong>Category distribution</strong>
+            </div>
+          </div>
+          <canvas id="categoryPieChart"></canvas>
+        </article>
+      </section>
+
+      <section class="orders-panel">
+        <div class="orders-toolbar">
+          <div>
+            <span>Recent Orders</span>
+            <strong>Sortable live order feed</strong>
+          </div>
+          <div class="filter-group">
+            <select id="statusFilter" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="Completed">Completed</option>
+              <option value="Pending">Pending</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <input type="search" id="orderFilter" placeholder="Filter table...">
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-sort="id">Order ID <span>↕</span></th>
+                <th data-sort="customer">Customer Name <span>↕</span></th>
+                <th data-sort="date">Date <span>↕</span></th>
+                <th data-sort="amount">Amount <span>↕</span></th>
+                <th data-sort="status">Status <span>↕</span></th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
